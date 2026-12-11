@@ -33,6 +33,13 @@ from a public archive: scores are as archived, so a post under ~3 days old shows
 
 A PDF URL returns the document's text as markdown, one `## Page N of T` section per page. For a long
 PDF, call with `schema: true` (page list) or `select: ["Page 7 of"]` / a keyword instead of reading
-every page. A scanned PDF has no text layer and says so.
+every page. A PDF with no text layer (scanned, or drawings with outlined text) is OCR'd (first 20
+pages) and flagged as OCR — treat its numbers as needing a check against the source.
+
+For tabular data pass `tables: true`: the body's tables come back as JSON
+`[{heading, columns, rows:[{column: value}]}]` instead of the text (add `select` to take tables from
+matching sections only). For a page's images pass `images: true`: you get
+`[{src, alt, original_src?}]` with absolute URLs, where `original_src` is the full-size file behind
+a CMS resize path.
 
 If the fetch fails outright, report the error as-is — don't retry with made-up URL variants.

@@ -39,5 +39,7 @@ the user.
 - Unknown shape? Pass `schema: true` first — JSON/XML returns a compact inferred schema (select-path
   keys, types, array lengths), markdown returns its heading outline; then re-fetch with `select` —
   the body is cached, so the second call is cheap.
+- Need tables or image URLs, not prose? `tables: true` returns the page's tables as JSON rows;
+  `images: true` returns `[{src, alt, original_src?}]` (absolute URLs, full-size file named).
 - A domain only joins the full-browser route after a real refusal. That is deliberate: pinning a
   domain preemptively sends every later fetch through the slower browser path.
